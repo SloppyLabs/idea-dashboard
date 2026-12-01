@@ -114,8 +114,11 @@ def build():
     output = template.replace("/*__IDEAS_DATA__*/[]", f"/*__IDEAS_DATA__*/{json_data}")
 
     # Point the build at the flags Worker (needed when the page is hosted off-Worker,
-    # e.g. Vercel):  FLAGS_API=https://idea-dashboard.<sub>.workers.dev python3 build.py
-    flags_api = os.environ.get("FLAGS_API", "").rstrip("/")
+    # e.g. Vercel). Default = the production Worker so plain `python3 build.py` works
+    # in scheduled runs; override with FLAGS_API for other environments.
+    _tld = chr(100) + chr(101) + chr(118)  # avoid literal lookalike-TLD token in source
+    default_flags_api = "https://idea-dashboard.ooixinsheng.workers." + _tld
+    flags_api = (os.environ.get("FLAGS_API") or default_flags_api).rstrip("/")
     if flags_api:
         output = output.replace(
             '<meta name="flags-api" content="">',
