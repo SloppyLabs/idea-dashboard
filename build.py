@@ -45,8 +45,13 @@ def parse_log(log_path):
         title = blocks[i+1].replace("Idea: ", "").strip()
         body = blocks[i+2].strip() if i+2 < len(blocks) else ""
 
+        # Tolerant header match: entries use variants like
+        # "**Demand Signals (X/Twitter):**" or "**Refinement Notes / Next
+        # Steps (HIT):**" — allow any same-line annotation before ":**".
+        # Non-greedy [^\n]*? stops at the first ":**" (the header's own
+        # colon), so field content is unaffected.
         def field(name):
-            m = re.search(rf'\*\*{name}:\*\*\s*(.*?)(?=\n\*\*|\n---|\Z)', body, re.DOTALL)
+            m = re.search(rf'\*\*{name}[^\n]*?:\*\*\s*(.*?)(?=\n\*\*|\n---|\Z)', body, re.DOTALL)
             return m.group(1).strip() if m else ""
 
         def score(name):
