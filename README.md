@@ -1,8 +1,8 @@
 # 💡 Idea Lab — Autonomous Research Archive
 
-A warm-toned, easy-on-the-eyes dashboard for browsing **95 autonomously researched startup/project ideas**, each scored on Uniqueness × Demand with full landscape analysis, competitor research, and refinement notes.
+A warm-toned, easy-on-the-eyes dashboard for browsing **1,075 autonomously researched startup/project ideas**, each scored on Uniqueness × Demand with full landscape analysis, competitor research, and refinement notes.
 
-![Idea Lab Dashboard](https://img.shields.io/badge/ideas-95-orange) ![Hits](https://img.shields.io/badge/hits-33-orange) ![Hit Rate](https://img.shields.io/badge/hit%20rate-35%25-amber)
+![Idea Lab Dashboard](https://img.shields.io/badge/ideas-1075-orange) ![Hits](https://img.shields.io/badge/hits-58-orange) ![Hit Rate](https://img.shields.io/badge/hit%20rate-5%25-amber)
 
 ## Features
 
@@ -45,7 +45,7 @@ idea-dashboard/
 ├── wrangler.jsonc      # Worker config (assets + KV binding)
 ├── build.py            # Build script (parses log → JSON → HTML)
 ├── data/
-│   └── ideas.json      # Parsed idea data (95 entries)
+│   └── ideas.json      # Parsed idea data (1,075 entries)
 ├── src/
 │   └── index.html      # Template (with __IDEAS_DATA__ placeholder)
 ├── README.md
